@@ -1,0 +1,17 @@
+{
+  "campeao": "Argentina",
+  "vice": "França",
+  "terceiro": "Croácia",
+  "final": { "placar": "3-3", "penaltis": "4-2" },
+  "artilheiro": { "nome": "Mbappé", "gols": 8 },
+  "grupos": [
+    { "nome": "A", "primeiro": "Países Baixos", "segundo": "Senegal" },
+    { "nome": "B", "primeiro": "Inglaterra", "segundo": "Estados Unidos" },
+    { "nome": "C", "primeiro": "Argentina", "segundo": "Polônia" },
+    { "nome": "D", "primeiro": "França", "segundo": "Austrália" },
+    { "nome": "E", "primeiro": "Japão", "segundo": "Espanha" },
+    { "nome": "F", "primeiro": "Marrocos", "segundo": "Croácia" },
+    { "nome": "G", "primeiro": "Brasil", "segundo": "Suíça" },
+    { "nome": "H", "primeiro": "Portugal", "segundo": "Coreia do Sul" }
+  ]
+}

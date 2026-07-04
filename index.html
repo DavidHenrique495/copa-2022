@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa do Mundo 2022</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans p-6">
+
+  <header class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-yellow-400">Copa do Mundo 2022 🏆</h1>
+    <p class="text-slate-400">Catar · 20 nov a 18 dez</p>
+  </header>
+
+  <!-- Flexbox -->
+  <section id="resumo" class="flex flex-wrap justify-center gap-6 mb-10 text-center"></section>
+
+  <!-- Grupos: Grid -->
+  <section id="grupos" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"></section>
+
+  <script>
+    fetch('dados.json')
+      .then(res => res.json())
+      .then(dados => {
+        // (flexbox)
+        document.getElementById('resumo').innerHTML = `
+          <div><p class="text-slate-400 text-sm">Campeão</p><p class="text-xl font-bold text-yellow-400">${dados.campeao}</p></div>
+          <div><p class="text-slate-400 text-sm">Vice</p><p class="text-xl font-bold">${dados.vice}</p></div>
+          <div><p class="text-slate-400 text-sm">Final</p><p class="text-xl font-bold">${dados.final.placar} (pên. ${dados.final.penaltis})</p></div>
+          <div><p class="text-slate-400 text-sm">Artilheiro</p><p class="text-xl font-bold">${dados.artilheiro.nome} · ${dados.artilheiro.gols} gols</p></div>
+        `;
+
+        // grupos (grid)
+        document.getElementById('grupos').innerHTML = dados.grupos.map(g => `
+          <div class="bg-slate-800 rounded p-4">
+            <p class="font-bold text-yellow-400 mb-2">Grupo ${g.nome}</p>
+            <p>🥇 ${g.primeiro}</p>
+            <p class="text-slate-400">🥈 ${g.segundo}</p>
+          </div>
+        `).join('');
+      })
+      .catch(() => {
+        document.body.innerHTML += '<p class="text-red-400 text-center">Erro ao carregar os dados.</p>';
+      });
+  </script>
+
+</body>
+</html>
